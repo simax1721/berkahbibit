@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+
+class OrderController extends Controller
+{
+    public function get()
+    {
+       // 🔹 ambil order user
+        $orders = auth()->user()
+            ->orders()
+            ->latest()
+            ->get();
+
+        // 🔥 setup midtrans
+        \Midtrans\Config::$serverKey = config('services.midtrans.server_key');
+        \Midtrans\Config::$isProduction = config('services.midtrans.is_production');
+
+        // 🔥 cek semua yang pending
+        foreach ($orders as $order) {
+            if ($order->status === 'pending') {
+
+                try {
+                    $status = \Midtrans\Transaction::status($order->order_code);
+
+                    $map = [
+                        'settlement' => 'paid',
+                        'pending' => 'pending',
+                        'expire' => 'expired',
+                        'cancel' => 'cancelled',
+                        'deny' => 'failed',
+                    ];
+
+                    $order->update([
+                        'status' => $map[$status->transaction_status] ?? 'pending'
+                    ]);
+
+                } catch (\Exception $e) {
+                    // biar tidak crash kalau midtrans error
+                    continue;
+                }
+            }
+        }
+
+        // 🔁 ambil ulang data terbaru
+        $orders = auth()->user()
+            ->orders()
+            ->latest()
+            ->get();
+
+        return Inertia::render('Frontend/Orders', [
+            'orders' => $orders
+        ]);
+    }
+}

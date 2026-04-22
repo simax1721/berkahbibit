@@ -19,4 +19,9 @@
     <body class="font-sans antialiased">
         @inertia
     </body>
+
+    <script 
+        src="https://app.sandbox.midtrans.com/snap/snap.js" 
+        data-client-key="{{ env('MIDTRANS_CLIENT_KEY') }}">
+    </script>
 </html>
