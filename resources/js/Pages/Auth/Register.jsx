@@ -1,9 +1,6 @@
 import { useEffect } from 'react';
-import GuestLayout from '@/Layouts/GuestLayout';
+import AuthLayout from '@/Layouts/AuthLayout';
 import InputError from '@/Components/InputError';
-import InputLabel from '@/Components/InputLabel';
-import PrimaryButton from '@/Components/PrimaryButton';
-import TextInput from '@/Components/TextInput';
 import { Head, Link, useForm } from '@inertiajs/react';
 
 export default function Register() {
@@ -22,96 +19,108 @@ export default function Register() {
 
     const submit = (e) => {
         e.preventDefault();
-
         post(route('register'));
     };
 
     return (
-        <GuestLayout>
+        <AuthLayout>
             <Head title="Register" />
 
+            <h2 style={{ color: '#1B5E20' }}>Daftar Akun</h2>
+            <p className="mb-4" style={{ color: '#4E342E' }}>
+                Buat akun untuk mulai membeli bibit 🌱
+            </p>
+
             <form onSubmit={submit}>
-                <div>
-                    <InputLabel htmlFor="name" value="Name" />
 
-                    <TextInput
-                        id="name"
-                        name="name"
+                {/* NAME */}
+                <div className="mb-3">
+                    <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Nama Lengkap"
                         value={data.name}
-                        className="mt-1 block w-full"
-                        autoComplete="name"
-                        isFocused={true}
                         onChange={(e) => setData('name', e.target.value)}
-                        required
+                        style={{
+                            borderRadius: 8,
+                            borderColor: '#66BB6A'
+                        }}
                     />
-
-                    <InputError message={errors.name} className="mt-2" />
+                    <InputError message={errors.name} className="text-danger small" />
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="email" value="Email" />
-
-                    <TextInput
-                        id="email"
+                {/* EMAIL */}
+                <div className="mb-3">
+                    <input
                         type="email"
-                        name="email"
+                        className="form-control"
+                        placeholder="Email"
                         value={data.email}
-                        className="mt-1 block w-full"
-                        autoComplete="username"
                         onChange={(e) => setData('email', e.target.value)}
-                        required
+                        style={{
+                            borderRadius: 8,
+                            borderColor: '#66BB6A'
+                        }}
                     />
-
-                    <InputError message={errors.email} className="mt-2" />
+                    <InputError message={errors.email} className="text-danger small" />
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="password" value="Password" />
-
-                    <TextInput
-                        id="password"
+                {/* PASSWORD */}
+                <div className="mb-3">
+                    <input
                         type="password"
-                        name="password"
+                        className="form-control"
+                        placeholder="Password"
                         value={data.password}
-                        className="mt-1 block w-full"
-                        autoComplete="new-password"
                         onChange={(e) => setData('password', e.target.value)}
-                        required
+                        style={{
+                            borderRadius: 8,
+                            borderColor: '#66BB6A'
+                        }}
                     />
-
-                    <InputError message={errors.password} className="mt-2" />
+                    <InputError message={errors.password} className="text-danger small" />
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="password_confirmation" value="Confirm Password" />
-
-                    <TextInput
-                        id="password_confirmation"
+                {/* CONFIRM PASSWORD */}
+                <div className="mb-3">
+                    <input
                         type="password"
-                        name="password_confirmation"
+                        className="form-control"
+                        placeholder="Konfirmasi Password"
                         value={data.password_confirmation}
-                        className="mt-1 block w-full"
-                        autoComplete="new-password"
                         onChange={(e) => setData('password_confirmation', e.target.value)}
-                        required
+                        style={{
+                            borderRadius: 8,
+                            borderColor: '#66BB6A'
+                        }}
                     />
-
-                    <InputError message={errors.password_confirmation} className="mt-2" />
+                    <InputError message={errors.password_confirmation} className="text-danger small" />
                 </div>
 
-                <div className="flex items-center justify-end mt-4">
-                    <Link
-                        href={route('login')}
-                        className="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-                    >
-                        Already registered?
-                    </Link>
-
-                    <PrimaryButton className="ms-4" disabled={processing}>
-                        Register
-                    </PrimaryButton>
-                </div>
+                {/* BUTTON */}
+                <button
+                    className="btn w-100"
+                    disabled={processing}
+                    style={{
+                        background: '#2E7D32',
+                        color: 'white',
+                        borderRadius: 8
+                    }}
+                >
+                    {processing ? 'Loading...' : 'Daftar'}
+                </button>
             </form>
-        </GuestLayout>
+
+            {/* LOGIN LINK */}
+            <div className="mt-3 text-center">
+                <small>
+                    Sudah punya akun?{' '}
+                    <Link href={route('login')} style={{ color: '#2E7D32' }}>
+                        Login
+                    </Link>
+                </small>
+            </div>
+
+        </AuthLayout>
     );
 }

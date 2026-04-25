@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\FrondController as AdminFrondController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\MidtransController;
@@ -69,6 +70,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     
     Route::middleware('auth:admin')->group(function () {
         Route::auto('/products', AdminProductController::class);
+        Route::auto('/orders', AdminOrderController::class);
     });
     
     

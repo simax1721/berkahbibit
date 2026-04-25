@@ -1,14 +1,12 @@
 import { useEffect } from 'react';
 import Checkbox from '@/Components/Checkbox';
-import GuestLayout from '@/Layouts/GuestLayout';
+import AuthLayout from '@/Layouts/AuthLayout';
 import InputError from '@/Components/InputError';
-import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import { Head, Link, useForm } from '@inertiajs/react';
 
 export default function Login({ status, canResetPassword }) {
-
 
     const { data, setData, post, processing, errors, reset } = useForm({
         email: '',
@@ -24,76 +22,95 @@ export default function Login({ status, canResetPassword }) {
 
     const submit = (e) => {
         e.preventDefault();
-
         post(route('login'));
     };
 
     return (
-        <GuestLayout>
-            <Head title="Log in" />
+        <AuthLayout>
+            <Head title="Login" />
 
-            {status && <div className="mb-4 font-medium text-sm text-green-600">{status}</div>}
+            <h2 style={{ color: '#1B5E20' }}>Halo,</h2>
+            <h1 className="mb-4 fw-bold" style={{ color: '#0D3B1E' }}>
+                Selamat Datang !
+            </h1>
+
+            {status && (
+                <div className="alert" style={{ background: '#A5D6A7' }}>
+                    {status}
+                </div>
+            )}
 
             <form onSubmit={submit}>
-                <div>
-                    <InputLabel htmlFor="email" value="Email" />
 
-                    <TextInput
-                        id="email"
+                {/* EMAIL */}
+                <div className="mb-3">
+                    <input
                         type="email"
-                        name="email"
+                        className="form-control"
+                        placeholder="Email / Username"
                         value={data.email}
-                        className="mt-1 block w-full"
-                        autoComplete="username"
-                        isFocused={true}
                         onChange={(e) => setData('email', e.target.value)}
+                        style={{
+                            borderRadius: 8,
+                            borderColor: '#66BB6A'
+                        }}
                     />
-
-                    <InputError message={errors.email} className="mt-2" />
+                    <InputError message={errors.email} className="text-danger small" />
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="password" value="Password" />
-
-                    <TextInput
-                        id="password"
+                {/* PASSWORD */}
+                <div className="mb-3">
+                    <input
                         type="password"
-                        name="password"
+                        className="form-control"
+                        placeholder="Password"
                         value={data.password}
-                        className="mt-1 block w-full"
-                        autoComplete="current-password"
                         onChange={(e) => setData('password', e.target.value)}
+                        style={{
+                            borderRadius: 8,
+                            borderColor: '#66BB6A'
+                        }}
                     />
-
-                    <InputError message={errors.password} className="mt-2" />
+                    <InputError message={errors.password} className="text-danger small" />
                 </div>
 
-                <div className="block mt-4">
-                    <label className="flex items-center">
-                        <Checkbox
-                            name="remember"
+                {/* REMEMBER */}
+                <div className="d-flex justify-content-between mb-3">
+                    <label className="small">
+                        <input
+                            type="checkbox"
                             checked={data.remember}
                             onChange={(e) => setData('remember', e.target.checked)}
-                        />
-                        <span className="ms-2 text-sm text-gray-600">Remember me</span>
+                        /> Ingat Saya
                     </label>
+
+                    <Link href="#" className="small" style={{ color: '#2E7D32' }}>
+                        Lupa Password?
+                    </Link>
                 </div>
 
-                <div className="flex items-center justify-end mt-4">
-                    {canResetPassword && (
-                        <Link
-                            href={route('password.request')}
-                            className="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-                        >
-                            Forgot your password?
-                        </Link>
-                    )}
-
-                    <PrimaryButton className="ms-4" disabled={processing}>
-                        Log in
-                    </PrimaryButton>
-                </div>
+                {/* BUTTON */}
+                <button
+                    className="btn w-100"
+                    disabled={processing}
+                    style={{
+                        background: '#2E7D32',
+                        color: 'white',
+                        borderRadius: 8
+                    }}
+                >
+                    {processing ? 'Loading...' : 'Login'}
+                </button>
             </form>
-        </GuestLayout>
+
+            <div className="mt-3 text-center">
+                <small>
+                    Belum punya akun?{' '}
+                    <Link href="/register" style={{ color: '#2E7D32' }}>
+                        Daftar
+                    </Link>
+                </small>
+            </div>
+        </AuthLayout>
     );
 }

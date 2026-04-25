@@ -9,13 +9,22 @@ use Inertia\Inertia;
 
 class ProductController extends Controller
 {
-    public function get_index()
+    public function get_index(Request $request)
     {
-        // $products = Product::latest()->paginate(10);
-        $products = Product::latest()->get();
+        $query = Product::query();
+
+        // 🔍 SEARCH
+        if ($request->search) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        $products = $query->latest()->paginate(10)->withQueryString();
+
+        // return $products;
 
         return Inertia::render('Admin/Products/Index', [
-            'products' => $products
+            'products' => $products,
+            'filters' => $request->only('search')
         ]);
     }
 
