@@ -2,12 +2,14 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 
-export default function Create() {
+export default function Create({ categories }) {
     const { data, setData, post } = useForm({
         name: '',
         price: '',
         stock: '',
+        category_id: null,
         description: '',
+        embed_code: null,
         image: null,
     });
 
@@ -24,6 +26,8 @@ export default function Create() {
 
     const submit = (e) => {
         e.preventDefault();
+        console.log(data);
+
         post('/admin/products', {
             forceFormData: true
         });
@@ -55,18 +59,41 @@ export default function Create() {
                         onChange={(e) => setData('stock', e.target.value)}
                     />
 
+                    <select
+                        className="form-control mb-2"
+                        value={data.category_id ?? ''}
+                        onChange={(e) => {
+                            const val = e.target.value;
+                            setData('category_id', val === '' ? null : parseInt(val));
+                        }}
+                    >
+                        <option value="">-- Tanpa Kategori --</option>
+
+                        {categories.map((c) => (
+                            <option key={c.id} value={c.id}>
+                                {c.name}
+                            </option>
+                        ))}
+                    </select>
+
                     <textarea
                         className="form-control mb-2"
                         placeholder="Deskripsi"
                         onChange={(e) => setData('description', e.target.value)}
                     />
 
+                    <textarea
+                        className="form-control mb-2"
+                        placeholder="Embed Video"
+                        onChange={(e) => setData('embed_code', e.target.value)}
+                    />
                     {/* UPLOAD */}
                     <input
                         type="file"
                         className="form-control mb-2"
                         onChange={handleImage}
                     />
+
 
                     {/* PREVIEW */}
                     {preview && (

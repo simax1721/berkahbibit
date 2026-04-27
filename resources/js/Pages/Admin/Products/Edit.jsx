@@ -2,12 +2,14 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import { useForm } from '@inertiajs/react';
 import { useState } from 'react';
 
-export default function Edit({ product }) {
+export default function Edit({ product, categories }) {
     const { data, setData, post } = useForm({
         name: product.name,
         price: product.price,
         stock: product.stock,
+        category: product.category,
         description: product.description || '',
+        embed_code: product.embed_code || '',
         image: null,
     });
 
@@ -55,11 +57,33 @@ export default function Edit({ product }) {
                         value={data.stock}
                         onChange={(e) => setData('stock', e.target.value)}
                     />
+                    <select
+                        className="form-control mb-2"
+                        value={data.category_id || ''}
+                        onChange={(e) => setData('category_id', e.target.value)}
+                    >
+                        <option value="" disabled>-- Kategori --</option>
+
+                        {categories.map((c) => (
+                            <option key={c.id} value={c.id}>
+                                {c.name}
+                            </option>
+                        ))}
+                    </select>
 
                     <textarea
                         className="form-control mb-2"
+                        placeholder='Deskripsi'
                         value={data.description}
                         onChange={(e) => setData('description', e.target.value)}
+                    />
+
+                    <textarea
+                        className="form-control mb-2"
+                        placeholder="Embed Video"
+                        value={data.embed_code}
+                        rows={7}
+                        onChange={(e) => setData('embed_code', e.target.value)}
                     />
 
                     <input

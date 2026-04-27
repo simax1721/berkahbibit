@@ -19,7 +19,7 @@ class FrondController extends Controller
     }
 
     function get_index() {
-        return redirect('/admin/dashboard');
+        return redirect('/admin/login');
     }
 
     public function get_login()

@@ -14,7 +14,9 @@ class Product extends Model
         'price',
         'stock',
         'description',
-        'image'
+        'image',
+        'embed_code',
+        'category_id'
     ];
 
 

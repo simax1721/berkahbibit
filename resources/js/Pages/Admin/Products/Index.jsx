@@ -63,6 +63,7 @@ export default function Index({ products, filters }) {
                             <tr>
                                 <th>Produk</th>
                                 <th>Harga</th>
+                                <th>Kategori</th>
                                 <th>Stok</th>
                                 <th>Gambar</th>
                                 <th width="180">Aksi</th>
@@ -77,6 +78,9 @@ export default function Index({ products, filters }) {
 
                                         <td>
                                             Rp {Number(p.price).toLocaleString()}
+                                        </td>
+                                        <td>
+                                            {p.category?.name || '-'}
                                         </td>
 
                                         <td>

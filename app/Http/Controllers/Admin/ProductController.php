@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -18,7 +19,7 @@ class ProductController extends Controller
             $query->where('name', 'like', '%' . $request->search . '%');
         }
 
-        $products = $query->latest()->paginate(10)->withQueryString();
+        $products = $query->with('category')->latest()->paginate(10)->withQueryString();
 
         // return $products;
 
@@ -30,25 +31,34 @@ class ProductController extends Controller
 
     public function get_create()
     {
-        return Inertia::render('Admin/Products/Create');
+        return Inertia::render('Admin/Products/Create', [
+            'categories' => Category::all()
+        ]);
     }
 
     public function post_index(Request $request)
     {
        $request->validate([
             'name' => 'required',
+            'category_id' => 'nullable|numeric',
             'price' => 'required|numeric',
             'stock' => 'required|numeric',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
+            'embed_code' => 'nullable',
         ]);
 
-        $data = $request->only(['name', 'price', 'stock', 'description']);
+        $data = $request->only(['name', 'price', 'category_id', 'stock', 'embed_code', 'description']);
+
+        $data['category_id'] = $data['category_id'] ;
+
+        // return $data;
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('products', 'public');
         }
 
         Product::create($data);
+
 
         return redirect()->route('admin.products.get_index')
             ->with('success', 'Produk berhasil ditambahkan');
@@ -57,7 +67,8 @@ class ProductController extends Controller
     public function get_edit(Product $product)
     {
         return Inertia::render('Admin/Products/Edit', [
-            'product' => $product
+            'product' => $product,
+            'categories' => Category::all()
         ]);
     }
 
@@ -65,12 +76,14 @@ class ProductController extends Controller
     {
         $request->validate([
             'name' => 'required',
+            'category_id' => 'nullable',
             'price' => 'required|numeric',
             'stock' => 'required|numeric',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
+            'embed_code' => 'nullable'
         ]);
 
-        $data = $request->only(['name', 'price', 'stock', 'description']);
+        $data = $request->only(['name', 'price', 'category_id', 'stock',  'embed_code', 'description']);
 
         if ($request->hasFile('image')) {
 
