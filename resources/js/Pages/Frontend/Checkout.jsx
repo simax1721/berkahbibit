@@ -66,9 +66,9 @@ export default function Checkout({ order }) {
         <FrontLayout>
 
             {/* STEP */}
-            <div className="mb-4 fw-bold" style={{ color: '#1B5E20' }}>
+            {/* <div className="mb-4 fw-bold" style={{ color: '#1B5E20' }}>
                 KERANJANG BELANJA → RINCIAN PEMBAYARAN → PESANAN SUKSES
-            </div>
+            </div> */}
 
             <div className="row">
 
