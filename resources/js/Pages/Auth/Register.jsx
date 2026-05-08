@@ -78,6 +78,7 @@ export default function Register() {
                             borderColor: '#66BB6A'
                         }}
                     />
+                    {/* <span></span> */}
                     <InputError message={errors.password} className="text-danger small" />
                 </div>
 

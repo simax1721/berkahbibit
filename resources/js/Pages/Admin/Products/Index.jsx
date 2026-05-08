@@ -80,7 +80,10 @@ export default function Index({ products, filters }) {
                                             Rp {Number(p.price).toLocaleString()}
                                         </td>
                                         <td>
-                                            {p.category?.name || '-'}
+                                            {(p.category?.name || '-')
+                                                .toLowerCase()
+                                                .replace(/\b\w/g, l => l.toUpperCase())
+                                            }
                                         </td>
 
                                         <td>

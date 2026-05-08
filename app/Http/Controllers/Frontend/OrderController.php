@@ -38,9 +38,20 @@ class OrderController extends Controller
                         'deny' => 'failed',
                     ];
 
+                    $oldStatus = $order->status;
+
+                    $newStatus = $map[$status->transaction_status] ?? 'pending';
+
                     $order->update([
-                        'status' => $map[$status->transaction_status] ?? 'pending'
+                        'status' => $newStatus
                     ]);
+
+                    if ($oldStatus !== 'paid' && $newStatus === 'paid') {
+
+                        $order->reduceStock();
+                    }
+
+
 
                 } catch (\Exception $e) {
                     // biar tidak crash kalau midtrans error

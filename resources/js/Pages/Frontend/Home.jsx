@@ -70,7 +70,7 @@ export default function Home({ products }) {
                                     className="fw-bold mb-3"
                                     style={{ color: '#2E7D32' }}
                                 >
-                                    Rp {p.price}
+                                    Rp {Number(p.price).toLocaleString()}
                                 </div>
 
                                 <Link

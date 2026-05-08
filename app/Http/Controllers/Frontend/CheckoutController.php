@@ -225,6 +225,8 @@ class CheckoutController extends Controller
                 'quantity' => $item->qty,
                 'name' => $item->product->name
             ];
+
+            
         }
 
         // 🔹 params midtrans

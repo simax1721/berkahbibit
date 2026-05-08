@@ -16,6 +16,34 @@ class Order extends Model
         return $this->hasMany(OrderItem::class);
     }
 
+
+    public function reduceStock()
+    {
+        $this->load('items.product');
+
+        foreach ($this->items as $item) {
+
+            // skip kalau product tidak ada
+            if (!$item->product) {
+                continue;
+            }
+
+            // 🔥 cegah stok minus
+            if ($item->product->stock < $item->qty) {
+
+                throw new \Exception(
+                    "Stock produk {$item->product->name} tidak cukup"
+                );
+            }
+
+            // 🔥 kurangi stock
+            $item->product->decrement(
+                'stock',
+                $item->qty
+            );
+        }
+    }
+    
     public function recalculateTotal()
     {
         $this->update([

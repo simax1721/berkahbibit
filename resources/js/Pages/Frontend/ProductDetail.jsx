@@ -80,14 +80,20 @@ export default function ProductDetail({ product, ordercode }) {
 
                             <div className="d-flex gap-2 my-2">
                                 <span className="badge bg-secondary">Stok</span>
-                                <span className="badge bg-success">
+                                <span className={product.stock > 0 ? `badge bg-success` : 'badge bg-danger'}>
                                     {product.stock > 0 ? '✔ Tersedia' : 'Habis'}
+                                    : {product.stock}
                                 </span>
                             </div>
 
                             <div className="mb-2">
                                 <small>Kategori</small><br />
-                                <strong>{product.category?.name ?? '-'}</strong>
+                                <strong>
+                                    {(product.category?.name || '-')
+                                        .toLowerCase()
+                                        .replace(/\b\w/g, l => l.toUpperCase())
+                                    }
+                                </strong>
                             </div>
 
                             <div className="d-flex gap-2 align-items-center mt-3">
@@ -100,13 +106,35 @@ export default function ProductDetail({ product, ordercode }) {
                                     style={{ width: '80px' }}
                                 />
 
-                                <Link
-                                    href={`/checkout?product_id=${product.id}&qty=${data.qty}`}
-                                    className="btn"
-                                    style={{ background: '#2E7D32', color: 'white' }}
-                                >
-                                    Beli Sekarang
-                                </Link>
+
+                                {product.stock > 0 ? (
+
+                                    <>
+                                        {data.qty > product.stock ? (
+                                            <>
+                                                <button
+                                                    className="btn"
+                                                    disabled
+                                                    style={{ background: '#2E7D32', color: 'white' }}
+                                                >
+                                                    Beli Sekarang
+                                                </button>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Link
+                                                    href={`/checkout?product_id=${product.id}&qty=${data.qty}`}
+                                                    className="btn"
+                                                    style={{ background: '#2E7D32', color: 'white' }}
+
+                                                >
+                                                    Beli Sekarang
+                                                </Link>
+                                            </>
+                                        )}
+                                    </>
+
+                                ) : (<></>)}
                             </div>
 
                         </div>
